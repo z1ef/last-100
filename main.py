@@ -21,7 +21,6 @@ def main() -> None:
     assert 1 <= len(LINE) <= 280, "entry must be 1-280 characters"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    os.chmod(out_dir, 0o755)
     path = os.path.join(out_dir, "entry.txt")
     data = LINE.encode("utf-8")
     with open(path, "wb") as f:
